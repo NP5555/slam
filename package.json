@@ -1,0 +1,27 @@
+{
+  "name": "slam",
+  "productName": "Slam",
+  "version": "1.0.0",
+  "description": "A clean desktop control room for local frontend and backend web servers, plus reclaimable cache.",
+  "main": "src/main.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --enable-logging"
+  },
+  "keywords": [
+    "ports",
+    "cache",
+    "desktop",
+    "linux",
+    "electron"
+  ],
+  "author": "Naeem",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^45.6.0"
+  },
+  "bin": {
+    "slam": "bin/slam"
+  }
+}

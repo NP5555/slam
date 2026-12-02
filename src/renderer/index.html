@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Slam</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <svg class="icon-sprite" aria-hidden="true">
+      <symbol id="i-ports" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="2.2" />
+        <path d="M8.1 8.1a5.5 5.5 0 0 0 0 7.8M15.9 8.1a5.5 5.5 0 0 1 0 7.8" />
+        <path d="M5.2 5.2a9.6 9.6 0 0 0 0 13.6M18.8 5.2a9.6 9.6 0 0 1 0 13.6" />
+      </symbol>
+      <symbol id="i-sparkles" viewBox="0 0 24 24">
+        <path d="M12 3.5 13.5 8 18 9.5 13.5 11 12 15.5 10.5 11 6 9.5 10.5 8 12 3.5Z" />
+        <path d="m18.5 15 .7 2.1 2.1.7-2.1.7-.7 2.1-.7-2.1-2.1-.7 2.1-.7.7-2.1Z" />
+        <path d="m5.5 14 .6 1.8 1.8.6-1.8.6-.6 1.8-.6-1.8-1.8-.6 1.8-.6.6-1.8Z" />
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <circle cx="10.8" cy="10.8" r="6.6" />
+        <path d="m16 16 4.3 4.3" />
+      </symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24">
+        <path d="M20 6v5h-5" />
+        <path d="M4.5 17a8.4 8.4 0 0 0 14.7-1.2M19.5 7A8.4 8.4 0 0 0 4.8 8.2" />
+        <path d="M4 18v-5h5" />
+      </symbol>
+      <symbol id="i-power" viewBox="0 0 24 24">
+        <path d="M12 3v8" />
+        <path d="M7.1 6.6a8 8 0 1 0 9.8 0" />
+      </symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24">
+        <rect x="5" y="10" width="14" height="10" rx="2.5" />
+        <path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10" />
+      </symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24">
+        <path d="M12 3 5 5.7v5.2c0 4.4 2.8 7.8 7 10.1 4.2-2.3 7-5.7 7-10.1V5.7L12 3Z" />
+        <path d="m9 12 2 2 4-4" />
+      </symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24">
+        <rect x="8.5" y="8.5" width="11" height="11" rx="2" />
+        <path d="M15.5 8.5v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2" />
+      </symbol>
+      <symbol id="i-x" viewBox="0 0 24 24">
+        <path d="m6 6 12 12M18 6 6 18" />
+      </symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24">
+        <path d="M5 12h14" />
+      </symbol>
+      <symbol id="i-square" viewBox="0 0 24 24">
+        <rect x="5.5" y="5.5" width="13" height="13" rx="1.5" />
+      </symbol>
+      <symbol id="i-restore" viewBox="0 0 24 24">
+        <rect x="5" y="9" width="10" height="10" rx="1.5" />
+        <path d="M9 9V5.5h10v10h-3.5" />
+      </symbol>
+      <symbol id="i-chevron-right" viewBox="0 0 24 24">
+        <path d="m9 6 6 6-6 6" />
+      </symbol>
+      <symbol id="i-chevron-down" viewBox="0 0 24 24">
+        <path d="m6 9 6 6 6-6" />
+      </symbol>
+      <symbol id="i-arrow-up-right" viewBox="0 0 24 24">
+        <path d="M7 17 17 7M8 7h9v9" />
+      </symbol>
+      <symbol id="i-cpu" viewBox="0 0 24 24">
+        <rect x="7" y="7" width="10" height="10" rx="2" />
+        <path d="M9.5 3v2M14.5 3v2M9.5 19v2M14.5 19v2M3 9.5h2M3 14.5h2M19 9.5h2M19 14.5h2" />
+      </symbol>
+      <symbol id="i-memory" viewBox="0 0 24 24">
+        <rect x="4" y="6.5" width="16" height="11" rx="2" />
+        <path d="M7.5 17v2.5M12 17v2.5M16.5 17v2.5M7.5 4.5V7M12 4.5V7M16.5 4.5V7" />
+      </symbol>
+      <symbol id="i-network" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="2.5" />
+        <circle cx="5" cy="6" r="2" />
+        <circle cx="19" cy="6" r="2" />
+        <circle cx="5" cy="18" r="2" />
+        <circle cx="19" cy="18" r="2" />
+        <path d="m6.7 7.3 3.4 3.1M17.3 7.3l-3.4 3.1M6.7 16.7l3.4-3.1M17.3 16.7l-3.4-3.1" />
+      </symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8.5" />
+        <path d="M12 7.5V12l3 1.8" />
+      </symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24">
+        <path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-9.5Z" />
+      </symbol>
+      <symbol id="i-terminal" viewBox="0 0 24 24">
+        <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" />
+        <path d="m7 9 3 3-3 3M12.5 15H17" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="m5 12.5 4.2 4.2L19 7" />
+      </symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24">
+        <path d="M12 3.5 21 20H3L12 3.5Z" />
+        <path d="M12 9v4.5M12 17h.01" />
+      </symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24">
+        <path d="M4 7h16M9 7V4.5h6V7M6.5 7l.8 12h9.4l.8-12M10 11v4.5M14 11v4.5" />
+      </symbol>
+      <symbol id="i-package" viewBox="0 0 24 24">
+        <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z" />
+        <path d="m4.4 7.6 7.6 4.3 7.6-4.3M12 11.9V21" />
+      </symbol>
+      <symbol id="i-code" viewBox="0 0 24 24">
+        <path d="m8.5 7-5 5 5 5M15.5 7l5 5-5 5M14 4.5l-4 15" />
+      </symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24">
+        <path d="m12 3 9 5-9 5-9-5 9-5Z" />
+        <path d="m3 12 9 5 9-5M3 16l9 5 9-5" />
+      </symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8.5" />
+        <path d="M3.8 9h16.4M3.8 15h16.4M12 3.5c2.2 2.6 3.2 5.5 3.2 8.5s-1 5.9-3.2 8.5c-2.2-2.6-3.2-5.5-3.2-8.5s1-5.9 3.2-8.5Z" />
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4" />
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z" />
+      </symbol>
+      <symbol id="i-monitor" viewBox="0 0 24 24">
+        <rect x="3" y="4.5" width="18" height="12.5" rx="2" />
+        <path d="M8.5 21h7M12 17v4" />
+      </symbol>
+      <symbol id="i-activity" viewBox="0 0 24 24">
+        <path d="M3 12h4l2.2-6 4.2 12L16 12h5" />
+      </symbol>
+      <symbol id="i-user" viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="3.5" />
+        <path d="M5 20c.8-3.5 3.4-5.5 7-5.5s6.2 2 7 5.5" />
+      </symbol>
+      <symbol id="i-database" viewBox="0 0 24 24">
+        <ellipse cx="12" cy="6" rx="7.5" ry="3" />
+        <path d="M4.5 6v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6" />
+        <path d="M4.5 12v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6" />
+      </symbol>
+      <symbol id="i-zap" viewBox="0 0 24 24">
+        <path d="M13 2 4.5 13h6L11 22l8.5-11h-6L13 2Z" />
+      </symbol>
+    </svg>
+
+    <div class="app-shell">
+      <header class="titlebar">
+        <div class="titlebar-left">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 64 64">
+                <path d="M44.5 19.2c-2.9-2.8-7.1-4.4-11.7-4.4-7.6 0-13 4.4-13 10.1 0 5.9 4.8 8.7 12.2 10.4 7.2 1.7 11.2 4 11.2 8.5 0 4.7-4.4 7.7-10.4 7.7-5 0-9.6-1.8-12.8-4.8" />
+                <circle cx="46.5" cy="23" r="3.4" />
+              </svg>
+            </span>
+            <span class="brand-word">slam</span>
+          </div>
+          <span class="titlebar-divider"></span>
+          <span class="titlebar-caption">Web servers</span>
+        </div>
+        <div class="titlebar-center">
+          <span class="live-pill" id="live-pill">
+            <span class="live-dot"></span>
+            <span id="live-text">Connecting</span>
+          </span>
+        </div>
+        <div class="window-controls">
+          <button class="win-button" id="win-min" aria-label="Minimize">
+            <svg class="icon"><use href="#i-minus"></use></svg>
+          </button>
+          <button class="win-button" id="win-max" aria-label="Maximize">
+            <svg class="icon" id="win-max-icon"><use href="#i-square"></use></svg>
+          </button>
+          <button class="win-button win-close" id="win-close" aria-label="Close">
+            <svg class="icon"><use href="#i-x"></use></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="app-body">
+        <aside class="sidebar">
+          <div class="sidebar-scroll">
+            <div class="section-label">Workspace</div>
+            <nav class="nav">
+              <button class="nav-item is-active" data-view="ports">
+                <span class="nav-icon"><svg class="icon"><use href="#i-ports"></use></svg></span>
+                <span class="nav-text">Ports</span>
+                <span class="nav-count" id="nav-port-count">—</span>
+              </button>
+              <button class="nav-item" data-view="cache">
+                <span class="nav-icon"><svg class="icon"><use href="#i-sparkles"></use></svg></span>
+                <span class="nav-text">Cleanup</span>
+                <span class="nav-count" id="nav-cache-size">—</span>
+              </button>
+            </nav>
+
+            <div class="section-label section-label-spaced">This machine</div>
+            <div class="machine-card">
+              <div class="machine-head">
+                <span class="machine-icon"><svg class="icon"><use href="#i-monitor"></use></svg></span>
+                <div class="machine-title">
+                  <strong id="machine-host">Loading…</strong>
+                  <span id="machine-os">—</span>
+                </div>
+              </div>
+              <div class="machine-meta">
+                <div>
+                  <span>Uptime</span>
+                  <strong id="machine-uptime">—</strong>
+                </div>
+                <div>
+                  <span>Local IP</span>
+                  <strong id="machine-ip">—</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sidebar-bottom">
+            <div class="storage-mini">
+              <div class="storage-mini-head">
+                <span>Disk</span>
+                <span id="sidebar-disk-pct">—</span>
+              </div>
+              <div class="mini-bar"><span id="sidebar-disk-bar"></span></div>
+              <div class="storage-mini-foot">
+                <span id="sidebar-disk-used">—</span>
+                <span id="sidebar-disk-total">—</span>
+              </div>
+            </div>
+
+            <button class="theme-btn" id="theme-toggle" title="Toggle theme">
+              <span class="theme-icon" id="theme-icon"><svg class="icon"><use href="#i-moon"></use></svg></span>
+              <span id="theme-label">Dark mode</span>
+              <span class="theme-key">Ctrl J</span>
+            </button>
+
+            <div class="user-mini">
+              <span class="user-avatar" id="user-avatar">?</span>
+              <div class="user-copy">
+                <strong id="user-name">—</strong>
+                <span>Local machine</span>
+              </div>
+              <span class="user-online" title="Online"></span>
+            </div>
+          </div>
+        </aside>
+
+        <main class="main" id="main">
+          <section class="view is-active" id="view-ports">
+            <header class="page-header">
+              <div class="page-heading">
+                <div class="eyebrow"><span class="eyebrow-dot"></span>Live services</div>
+                <h1>Every service, in plain sight.</h1>
+                <p class="page-sub">Frontend, backend, database, and cache ports on this machine — with the project behind each one.</p>
+              </div>
+              <div class="header-actions">
+                <label class="auto-toggle" title="Refresh automatically">
+                  <span class="auto-text">Auto</span>
+                  <input type="checkbox" id="auto-refresh" checked />
+                  <span class="switch-track"></span>
+                </label>
+                <button class="icon-button" id="refresh-ports" title="Refresh now (Ctrl+R)">
+                  <svg class="icon"><use href="#i-refresh"></use></svg>
+                </button>
+              </div>
+            </header>
+
+            <div class="stats-grid">
+              <article class="stat-card stat-accent">
+                <div class="stat-top">
+                  <span class="stat-icon"><svg class="icon"><use href="#i-ports"></use></svg></span>
+                  <span class="stat-trend" id="stat-ports-sub">—</span>
+                </div>
+                <div class="stat-value" id="stat-ports">—</div>
+                <div class="stat-label">Services</div>
+              </article>
+              <article class="stat-card">
+                <div class="stat-top">
+                  <span class="stat-icon stat-icon-blue"><svg class="icon"><use href="#i-cpu"></use></svg></span>
+                  <span class="stat-trend" id="stat-processes-sub">—</span>
+                </div>
+                <div class="stat-value" id="stat-processes">—</div>
+                <div class="stat-label">Projects</div>
+              </article>
+              <article class="stat-card">
+                <div class="stat-top">
+                  <span class="stat-icon stat-icon-amber"><svg class="icon"><use href="#i-globe"></use></svg></span>
+                  <span class="stat-trend" id="stat-exposed-sub">—</span>
+                </div>
+                <div class="stat-value" id="stat-exposed">—</div>
+                <div class="stat-label">Network exposed</div>
+              </article>
+              <article class="stat-card">
+                <div class="stat-top">
+                  <span class="stat-icon stat-icon-violet"><svg class="icon"><use href="#i-activity"></use></svg></span>
+                  <span class="stat-trend" id="stat-established-sub">—</span>
+                </div>
+                <div class="stat-value" id="stat-established">—</div>
+                <div class="stat-label">Active connections</div>
+              </article>
+            </div>
+
+            <div class="toolbar">
+              <div class="search-box">
+                <svg class="icon search-icon"><use href="#i-search"></use></svg>
+                <input
+                  type="text"
+                  id="port-search"
+                  placeholder="Search port, app, PID, address…"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+                <kbd>/</kbd>
+              </div>
+              <div class="filter-group" id="port-filters">
+                <button class="filter-btn is-active" data-filter="all">All <span id="filter-all-count">0</span></button>
+                <button class="filter-btn" data-filter="frontend">Frontend</button>
+                <button class="filter-btn" data-filter="backend">Backend</button>
+                <button class="filter-btn" data-filter="data">Data</button>
+                <button class="filter-btn" data-filter="exposed">Exposed</button>
+              </div>
+              <div class="toolbar-meta" id="scan-meta">Starting scan…</div>
+            </div>
+
+            <div class="table-card">
+              <table class="ports-table">
+                <thead>
+                  <tr>
+                    <th class="sortable is-sorted" data-sort="port">
+                      Port
+                      <svg class="icon sort-icon"><use href="#i-chevron-down"></use></svg>
+                    </th>
+                    <th class="sortable" data-sort="process">
+                      Process
+                      <svg class="icon sort-icon"><use href="#i-chevron-down"></use></svg>
+                    </th>
+                    <th>Address</th>
+                    <th>Access</th>
+                    <th class="pid-col">PID</th>
+                    <th class="action-col"></th>
+                  </tr>
+                </thead>
+                <tbody id="port-list"></tbody>
+              </table>
+              <div class="empty-state" id="port-empty" hidden>
+                <span class="empty-icon"><svg class="icon"><use href="#i-search"></use></svg></span>
+                <strong>No web servers running</strong>
+                <p>Start a frontend or backend app and Slam will list it here.</p>
+              </div>
+              <div class="table-foot">
+                <span id="port-result-count">—</span>
+                <span id="last-scan">Waiting for first scan</span>
+              </div>
+            </div>
+
+            <p class="page-footnote">
+              <svg class="icon"><use href="#i-shield"></use></svg>
+              Slam lists web servers and their backing services, and only stops processes or containers you own.
+            </p>
+          </section>
+
+          <section class="view" id="view-cache">
+            <header class="page-header">
+              <div class="page-heading">
+                <div class="eyebrow"><span class="eyebrow-dot eyebrow-dot-amber"></span>Storage cleanup</div>
+                <h1>Clear the clutter.</h1>
+                <p class="page-sub">Reclaim space from caches that rebuild themselves. Your files stay untouched.</p>
+              </div>
+              <div class="header-actions">
+                <button class="icon-button" id="cache-refresh" title="Rescan caches">
+                  <svg class="icon"><use href="#i-refresh"></use></svg>
+                </button>
+              </div>
+            </header>
+
+            <div class="cache-hero">
+              <div class="cache-hero-copy">
+                <div class="hero-kicker"><svg class="icon"><use href="#i-sparkles"></use></svg> Reclaimable space</div>
+                <div class="hero-size"><span id="cache-total">—</span></div>
+                <p id="cache-total-sub">Looking through your cache folders…</p>
+                <div class="hero-actions">
+                  <button class="primary-button" id="cache-clean-top">
+                    <svg class="icon"><use href="#i-sparkles"></use></svg>
+                    <span>Clean selected</span>
+                    <span class="button-size" id="clean-btn-size"></span>
+                  </button>
+                  <button class="ghost-button" id="cache-select-all">Select all</button>
+                </div>
+              </div>
+              <div class="cache-ring-wrap">
+                <svg class="cache-ring" viewBox="0 0 160 160" aria-hidden="true">
+                  <circle class="ring-track" cx="80" cy="80" r="64"></circle>
+                  <circle class="ring-arc" id="cache-ring-arc" cx="80" cy="80" r="64"></circle>
+                </svg>
+                <div class="ring-center">
+                  <strong id="cache-ring-pct">—</strong>
+                  <span>disk used</span>
+                </div>
+              </div>
+              <div class="cache-hero-glow"></div>
+            </div>
+
+            <div class="cache-layout">
+              <div class="cache-panel">
+                <div class="panel-head">
+                  <div>
+                    <h2>Cache locations</h2>
+                    <p>Choose exactly what Slam may remove.</p>
+                  </div>
+                  <span class="panel-count" id="cache-target-count">—</span>
+                </div>
+                <div class="cache-list" id="cache-list">
+                  <div class="cache-skeleton"></div>
+                  <div class="cache-skeleton"></div>
+                  <div class="cache-skeleton"></div>
+                </div>
+                <div class="cache-progress" id="cache-progress" hidden>
+                  <div class="progress-head">
+                    <span id="progress-label">Cleaning…</span>
+                    <strong id="progress-pct">0%</strong>
+                  </div>
+                  <div class="progress-track"><span id="progress-bar"></span></div>
+                  <div class="progress-detail" id="progress-detail">Preparing cache folders…</div>
+                </div>
+              </div>
+
+              <aside class="cache-aside">
+                <div class="selection-card">
+                  <span class="selection-label">Selected to clean</span>
+                  <strong class="selection-size" id="selected-size">0 B</strong>
+                  <span class="selection-meta" id="selected-meta">0 of 0 caches</span>
+                  <button class="primary-button wide" id="cache-clean-side">
+                    <svg class="icon"><use href="#i-sparkles"></use></svg>
+                    <span>Clean selected</span>
+                  </button>
+                  <p class="selection-hint">Files are deleted permanently. Apps rebuild their caches as needed.</p>
+                </div>
+
+                <div class="safety-card">
+                  <div class="safety-icon"><svg class="icon"><use href="#i-shield"></use></svg></div>
+                  <h3>Safe by design</h3>
+                  <p>Only known cache folders are touched. Documents, downloads, and app data are never included.</p>
+                  <div class="protected-list" id="protected-list"></div>
+                </div>
+              </aside>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <div class="drawer-scrim" id="drawer-scrim"></div>
+    <aside class="drawer" id="drawer" aria-hidden="true">
+      <div class="drawer-head">
+        <div class="drawer-title">
+          <span class="drawer-eyebrow">Port details</span>
+          <div class="drawer-port-line">
+            <strong id="drawer-port">—</strong>
+            <span class="drawer-proto" id="drawer-protocol">TCP</span>
+          </div>
+        </div>
+        <button class="icon-button" id="drawer-close" aria-label="Close details">
+          <svg class="icon"><use href="#i-x"></use></svg>
+        </button>
+      </div>
+      <div class="drawer-body" id="drawer-body"></div>
+    </aside>
+
+    <div class="modal-root" id="modal-root"></div>
+    <div class="toast-stack" id="toasts"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

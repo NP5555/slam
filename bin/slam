@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Resolve the real location of this script so it works through npm-link or a
+# symlink in ~/.local/bin.
+SOURCE="${BASH_SOURCE[0]}"
+while [ -L "$SOURCE" ]; do
+  DIR="$(cd -P "$(dirname "$SOURCE")" && pwd)"
+  SOURCE="$(readlink "$SOURCE")"
+  [[ "$SOURCE" != /* ]] && SOURCE="$DIR/$SOURCE"
+done
+ROOT="$(cd -P "$(dirname "$SOURCE")/.." && pwd)"
+
+ELECTRON="$ROOT/node_modules/.bin/electron"
+if [ ! -x "$ELECTRON" ]; then
+  echo "Slam: dependencies are missing. Run 'npm install' in $ROOT" >&2
+  exit 1
+fi
+
+# Electron's SUID sandbox helper needs to be root-owned with mode 4755. On
+# machines where that has not been configured, fall back to --no-sandbox so the
+# app still launches from a normal terminal.
+SANDBOX="$ROOT/node_modules/electron/dist/chrome-sandbox"
+args=("$ROOT")
+if [ ! -u "$SANDBOX" ] || [ "$(stat -c %u "$SANDBOX" 2>/dev/null || echo 1)" != "0" ]; then
+  args+=("--no-sandbox")
+fi
+
+exec "$ELECTRON" "${args[@]}" "$@"
