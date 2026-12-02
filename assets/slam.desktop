@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Slam
+Comment=Desktop control room for local dev services
+Exec=slam %U
+Icon=slam
+Terminal=false
+Categories=Development;Utility;
+StartupWMClass=Slam
+Keywords=ports;docker;services;cache;developer;

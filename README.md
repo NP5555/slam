@@ -111,10 +111,22 @@ directory, so `smart-home-postgis` shows as **HMS · infra** and
 - "Active connections" counts established sockets whose local or peer port
   belongs to a listed service port.
 
+## Desktop icon
+
+The app already ships with `assets/icon.png` and uses it in Electron. To
+install a desktop launcher with that icon for your user:
+
+```bash
+cp assets/icon.png ~/.local/share/icons/hicolor/512x512/apps/slam.png
+cp assets/slam.desktop ~/.local/share/applications/slam.desktop
+update-desktop-database ~/.local/share/applications
+```
+
 ## Layout
 
 ```
 bin/slam                 Global `slam` command launcher
+assets/slam.desktop      Linux desktop launcher
 src/main.js              Electron window and IPC
 src/preload.js           Sandboxed bridge
 src/services/ports.js    Socket scanning, classification, termination, stop
@@ -123,5 +135,5 @@ src/services/docker.js   Docker scan, container classification, stop
 src/services/cache.js    Cache allowlist, scanning, cleaning
 src/services/system.js   Host, memory, disk, and network stats
 src/renderer/            UI (index.html, styles.css, app.js)
-assets/                  App icon
+assets/                  App icon and screenshots
 ```
