@@ -11,9 +11,13 @@ Built with Electron and plain HTML/CSS/JavaScript. No build step.
 
 ## Download
 
-[![Download for Windows](https://img.shields.io/badge/Download-Windows_.exe-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/NP5555/slam/releases/latest)
+[![Download for Windows](https://img.shields.io/badge/Download-Slam--Setup--1.0.0.exe-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/NP5555/slam/releases/download/v1.0.0-win/Slam-Setup-1.0.0.exe)
 
-> Windows build is packaged from the `windows-support` branch/workflow. Linux remains the primary supported runtime; Windows port scanning/support may be limited.
+- **Direct download**: [Slam-Setup-1.0.0.exe](https://github.com/NP5555/slam/releases/download/v1.0.0-win/Slam-Setup-1.0.0.exe)
+- **Release page**: [v1.0.0-win](https://github.com/NP5555/slam/releases/tag/v1.0.0-win)
+- **Local build artifact**: `release/Slam-Setup-1.0.0.exe` (generated on this branch)
+
+> Windows preview build from the `windows-support` branch. Linux remains the primary supported runtime; Windows service/port scanning adapters are still pending.
 
 ## Screenshots
 
