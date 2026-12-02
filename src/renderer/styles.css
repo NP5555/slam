@@ -1696,6 +1696,41 @@ h1 {
   color: var(--text);
 }
 
+.ghost-danger-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid color-mix(in srgb, var(--danger) 24%, var(--line));
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--danger-soft) 55%, var(--panel));
+  color: var(--danger-bright);
+  font-size: 11px;
+  font-weight: 600;
+  transition: border-color 150ms ease, background 150ms ease, color 150ms ease, transform 150ms ease;
+}
+
+.ghost-danger-button:hover {
+  border-color: color-mix(in srgb, var(--danger) 45%, var(--line-strong));
+  background: var(--danger-soft);
+  color: var(--danger-bright);
+}
+
+.ghost-danger-button:active {
+  transform: scale(0.97);
+}
+
+.ghost-danger-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ghost-danger-button .icon {
+  width: 14px;
+  height: 14px;
+}
+
 .cache-ring-wrap {
   position: relative;
   display: grid;

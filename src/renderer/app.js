@@ -119,6 +119,7 @@ function cacheDom() {
     'stat-established-sub',
     'auto-refresh',
     'refresh-ports',
+    'stop-all-btn',
     'port-search',
     'port-filters',
     'filter-all-count',
@@ -465,6 +466,7 @@ function renderSystem() {
 
 function bindPortControls() {
   dom.refreshPorts?.addEventListener('click', () => refreshPorts({ manual: true }));
+  dom.stopAllBtn?.addEventListener('click', openStopAll);
 
   dom.autoRefresh?.addEventListener('change', () => {
     state.autoRefresh = dom.autoRefresh.checked;
@@ -631,6 +633,13 @@ function renderPortStats() {
   );
   setText(dom.navPortCount, formatNumber(stats.total));
   setText(dom.filterAllCount, formatNumber(stats.total));
+  const stoppable = stoppableTargets().length;
+  if (dom.stopAllBtn) {
+    dom.stopAllBtn.disabled = stoppable === 0;
+    dom.stopAllBtn.title = stoppable
+      ? `Stop ${stoppable} stoppable service${stoppable === 1 ? '' : 's'}`
+      : 'No stoppable services';
+  }
 }
 
 function renderPortMeta() {
@@ -1344,6 +1353,137 @@ async function doTerminate(key, signal) {
   }
 }
 
+function stoppableTargets() {
+  const seenPid = new Set();
+  const seenContainer = new Set();
+  const targets = [];
+  for (const port of state.ports) {
+    if (!port.canTerminate) continue;
+    if (port.target === 'container' && port.container?.name) {
+      if (seenContainer.has(port.container.name)) continue;
+      seenContainer.add(port.container.name);
+      targets.push({
+        kind: 'container',
+        name: port.container.name,
+        label: port.container.name,
+        detail: portProjectLabel(port) || port.container.image || 'Container',
+      });
+    } else if (port.target === 'process' && port.pid) {
+      if (seenPid.has(port.pid)) continue;
+      seenPid.add(port.pid);
+      targets.push({
+        kind: 'process',
+        pid: port.pid,
+        name: port.process?.name || `PID ${port.pid}`,
+        label: port.process?.name || `PID ${port.pid}`,
+        detail: portProjectLabel(port) || `PID ${port.pid}`,
+      });
+    }
+  }
+  return targets;
+}
+
+function openStopAll() {
+  const targets = stoppableTargets();
+  if (!targets.length) {
+    toast({
+      title: 'Nothing to stop',
+      message: 'There are no stoppable services right now.',
+    });
+    return;
+  }
+
+  const containers = targets.filter((t) => t.kind === 'container').length;
+  const processes = targets.filter((t) => t.kind === 'process').length;
+  const summary = [
+    processes ? `${processes} process${processes === 1 ? '' : 'es'}` : '',
+    containers ? `${containers} container${containers === 1 ? '' : 's'}` : '',
+  ]
+    .filter(Boolean)
+    .join(' and ');
+
+  const list = targets
+    .slice(0, 8)
+    .map(
+      (t) =>
+        `<div class="modal-list-row"><span>${esc(t.label)}</span><strong>${esc(
+          t.detail
+        )}</strong></div>`
+    )
+    .join('');
+  const more =
+    targets.length > 8
+      ? `<div class="modal-list-row"><span>…and ${targets.length - 8} more</span><strong></strong></div>`
+      : '';
+
+  openModal(`
+    <div class="modal-backdrop" data-modal-close>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="stop-all-title">
+        <span class="modal-icon">${icon('power')}</span>
+        <h2 id="stop-all-title">Stop all services?</h2>
+        <p>This will send stop signals to ${esc(summary)}. System-owned and locked services are skipped.</p>
+
+        <div class="modal-list">
+          ${list}
+          ${more}
+        </div>
+
+        <div class="modal-warning">
+          ${icon('alert')}
+          <span>Active work in these services may be interrupted. Databases and caches will shut down cleanly.</span>
+        </div>
+
+        <div class="modal-actions">
+          <button class="ghost-button" data-modal-close>Cancel</button>
+          <button class="danger-button" data-stop-all-confirm="1">${icon('power')} Stop ${targets.length} service${targets.length === 1 ? '' : 's'}</button>
+        </div>
+      </div>
+    </div>
+  `);
+}
+
+async function doStopAll() {
+  const targets = stoppableTargets();
+  closeModal();
+  if (!targets.length) return;
+
+  dom.stopAllBtn?.setAttribute('disabled', 'disabled');
+  let ok = 0;
+  let failed = 0;
+
+  for (const target of targets) {
+    try {
+      const result =
+        target.kind === 'container'
+          ? await api.ports.stopContainer(target.name)
+          : await api.ports.terminate(target.pid, 'SIGTERM');
+      if (result?.ok) ok += 1;
+      else failed += 1;
+    } catch {
+      failed += 1;
+    }
+  }
+
+  await delay(900);
+  await refreshPorts({ silent: true });
+  dom.stopAllBtn?.removeAttribute('disabled');
+
+  if (failed) {
+    toast({
+      type: 'danger',
+      title: 'Some services could not be stopped',
+      message: `${ok} stopped, ${failed} failed. Check the list for remaining services.`,
+      timeout: 7000,
+    });
+  } else {
+    toast({
+      type: 'success',
+      title: 'Services stopped',
+      message: `${ok} service${ok === 1 ? '' : 's'} received a stop signal.`,
+    });
+  }
+}
+
 /* Cache */
 
 function bindCacheControls() {
@@ -1769,6 +1909,13 @@ function bindGlobal() {
         terminateConfirm.dataset.terminateConfirm,
         terminateConfirm.dataset.signal || 'SIGTERM'
       );
+      return;
+    }
+
+    const stopAllConfirm = event.target.closest('[data-stop-all-confirm]');
+    if (stopAllConfirm) {
+      event.preventDefault();
+      doStopAll();
       return;
     }
 

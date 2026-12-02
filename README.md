@@ -82,8 +82,8 @@ directory, so `smart-home-postgis` shows as **HMS · infra** and
   executable, working directory
 - Project and container sections in the detail drawer, plus the exact
   `docker stop <name>` command
-- One-click `SIGTERM` for processes (with explicit force-kill) and `docker stop`
-  for containers
+- One-click `SIGTERM` for processes (with explicit force-kill), `docker stop`
+  for containers, and **Stop all** to clear every stoppable service at once
 - Cache cleanup for `~/.cache`, npm, VS Code, Gradle, pnpm, and Trash
 - Dark and light themes (`Ctrl+J`)
 - Keyboard shortcuts: `/` to search, `Esc` to close panels
