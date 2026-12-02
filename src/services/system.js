@@ -1,13 +1,11 @@
 'use strict';
 
-const { execFile } = require('node:child_process');
-const { promisify } = require('node:util');
 const os = require('node:os');
 const fs = require('node:fs/promises');
-
-const execFileAsync = promisify(execFile);
+const platform = require('./platform');
 
 async function readOsRelease() {
+  if (process.platform !== 'linux') return `${os.type()} ${os.release()}`;
   try {
     const raw = await fs.readFile('/etc/os-release', 'utf8');
     const values = {};
@@ -34,33 +32,12 @@ function getLocalIp() {
   return '127.0.0.1';
 }
 
-async function getDisk() {
-  try {
-    const { stdout } = await execFileAsync('df', ['-B1', '/'], {
-      timeout: 4000,
-    });
-    const line = stdout.trim().split('\n').pop();
-    const fields = line.trim().split(/\s+/);
-    const total = Number(fields[1]) || 0;
-    const used = Number(fields[2]) || 0;
-    const available = Number(fields[3]) || 0;
-    return {
-      total,
-      used,
-      available,
-      percent: total ? Math.round((used / total) * 100) : 0,
-    };
-  } catch {
-    return { total: 0, used: 0, available: 0, percent: 0 };
-  }
-}
-
 async function getSystemStats() {
   const cpus = os.cpus();
   const totalMemory = os.totalmem();
   const freeMemory = os.freemem();
   const usedMemory = totalMemory - freeMemory;
-  const disk = await getDisk();
+  const disk = await (platform.getDisk ? platform.getDisk() : Promise.resolve({ total: 0, used: 0, available: 0, percent: 0 }));
   const distro = await readOsRelease();
 
   return {
