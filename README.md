@@ -9,6 +9,12 @@ disk space from rebuildable caches.
 
 Built with Electron and plain HTML/CSS/JavaScript. No build step.
 
+## Download
+
+[![Download for Windows](https://img.shields.io/badge/Download-Windows_.exe-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/NP5555/slam/releases/latest)
+
+> Windows build is packaged from the `windows-support` branch/workflow. Linux remains the primary supported runtime; Windows port scanning/support may be limited.
+
 ## Screenshots
 
 ![Slam services dashboard](assets/screenshots/slam.png)

@@ -2,12 +2,14 @@
   "name": "slam",
   "productName": "Slam",
   "version": "1.0.0",
-  "description": "A clean desktop control room for local frontend and backend web servers, plus reclaimable cache.",
+  "description": "Desktop control room for local dev services — monitor ports, projects, and stop processes or containers.",
   "main": "src/main.js",
   "type": "commonjs",
   "scripts": {
     "start": "electron .",
-    "dev": "electron . --enable-logging"
+    "dev": "electron . --enable-logging",
+    "build": "electron-builder",
+    "dist:win": "electron-builder --win nsis"
   },
   "keywords": [
     "ports",
@@ -19,9 +21,39 @@
   "author": "Naeem",
   "license": "MIT",
   "devDependencies": {
-    "electron": "^45.6.0"
+    "electron": "^45.6.0",
+    "electron-builder": "^26.18.0"
   },
   "bin": {
     "slam": "bin/slam"
+  },
+  "build": {
+    "appId": "com.naeem.slam",
+    "productName": "Slam",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "bin/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "Slam-Setup-${version}.${ext}"
+    }
   }
 }
