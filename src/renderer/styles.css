@@ -612,6 +612,64 @@ input:focus-visible,
   font-size: 8.5px;
 }
 
+.ram-mini {
+  margin-bottom: 8px;
+}
+
+.ram-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.ram-sensor {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--muted-2);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--muted-2) 12%, transparent);
+  transition: background 250ms ease, box-shadow 250ms ease;
+}
+
+.ram-sensor[data-level="ok"] {
+  background: #39d98a;
+  box-shadow: 0 0 0 3px rgba(57, 217, 138, 0.16);
+}
+
+.ram-sensor[data-level="warn"] {
+  background: #f5b301;
+  box-shadow: 0 0 0 3px rgba(245, 179, 1, 0.16);
+}
+
+.ram-sensor[data-level="danger"] {
+  background: #ff5f6d;
+  box-shadow: 0 0 0 3px rgba(255, 95, 109, 0.16);
+}
+
+.mini-bar span[data-level="ok"] {
+  background: linear-gradient(90deg, #1fbf75, #39d98a);
+}
+
+.mini-bar span[data-level="warn"] {
+  background: linear-gradient(90deg, #f59e0b, #f5b301);
+}
+
+.mini-bar span[data-level="danger"] {
+  background: linear-gradient(90deg, #ff5f6d, #ff8a5c);
+}
+
+#ram-pct {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  color: var(--accent);
+  transition: color 250ms ease;
+}
+
+#ram-pct[data-level="ok"] { color: #39d98a; }
+#ram-pct[data-level="warn"] { color: #f5b301; }
+#ram-pct[data-level="danger"] { color: #ff5f6d; }
+
 .theme-btn {
   display: flex;
   align-items: center;

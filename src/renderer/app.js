@@ -79,7 +79,7 @@ async function init() {
   setInterval(() => {
     if (!document.hidden && state.autoRefresh) refreshPorts({ silent: true });
   }, 3000);
-  setInterval(loadSystem, 20000);
+  setInterval(loadSystem, 3000);
 
   window.addEventListener('focus', () => {
     if (state.autoRefresh) refreshPorts({ silent: true });
@@ -100,6 +100,12 @@ function cacheDom() {
     'machine-os',
     'machine-uptime',
     'machine-ip',
+    'ram-monitor',
+    'ram-sensor',
+    'ram-pct',
+    'ram-bar',
+    'ram-used',
+    'ram-total',
     'sidebar-disk-pct',
     'sidebar-disk-bar',
     'sidebar-disk-used',
@@ -458,6 +464,20 @@ function renderSystem() {
     );
   }
   setText(dom.cacheRingPct, `${diskPercent}%`);
+
+  const mem = system.memory || {};
+  const memPercent = Math.max(0, Math.min(100, mem.percent || 0));
+  const memLevel = memPercent >= 85 ? 'danger' : memPercent >= 60 ? 'warn' : 'ok';
+  setText(dom.ramPct, `${memPercent}%`);
+  setText(dom.ramUsed, `${formatBytes(mem.used || 0)} used`);
+  setText(dom.ramTotal, `of ${formatBytes(mem.total || 0)}`);
+  if (dom.ramPct) dom.ramPct.dataset.level = memLevel;
+  if (dom.ramBar) {
+    dom.ramBar.style.width = `${memPercent}%`;
+    dom.ramBar.dataset.level = memLevel;
+  }
+  if (dom.ramSensor) dom.ramSensor.dataset.level = memLevel;
+  dom.ramMonitor?.setAttribute('title', `RAM ${memPercent}% — ${formatBytes(mem.used || 0)} / ${formatBytes(mem.total || 0)}`);
 
   document.title = `Slam — ${system.hostname}`;
 }
